@@ -1,4 +1,4 @@
-FROM composer:2.11.2 AS composer-build
+FROM composer:2.11.3 AS composer-build
 
 WORKDIR /app
 COPY composer.json composer.lock ./
@@ -18,7 +18,7 @@ COPY client/*.js ./
 
 RUN npm run build
 
-FROM php:8.5.12-apache-trixie AS app
+FROM php:8.6.0-apache-trixie AS app
 ARG VERSION
 ENV VERSION=$VERSION
 
