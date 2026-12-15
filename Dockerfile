@@ -24,6 +24,12 @@ ENV VERSION=$VERSION
 
 WORKDIR /srv/metadata_manager
 
+# The official image no longer bundles mbstring from PHP 8.6; src/views/field.php uses mb_strlen.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libonig-dev \
+ && docker-php-ext-install mbstring \
+ && rm -rf /var/lib/apt/lists/*
+
 # Use the default production configuration
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 RUN a2enmod rewrite
