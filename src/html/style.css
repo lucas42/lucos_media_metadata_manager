@@ -106,10 +106,9 @@ a:hover, a:active {
 }
 .form-field .key-label {
 	display: inline-block;
-	width: 130px;
+	width: 105px;
 	font-size: 18px;
 	text-transform: capitalize;
-	white-space: normal;
 	margin-right: 5px;
 	flex-shrink: 0;
 }
@@ -117,7 +116,7 @@ a:hover, a:active {
 	cursor: help;
 }
 .form-field .key-label[title]:after {
-	content: "\00a0ⓘ";
+	content: "\00a0ⓘ"; /* Non-breaking space to avoid wrapping onto new line. */
 	font-size: 0.5em;
 	vertical-align: top;
 	text-transform: none;
