@@ -8,11 +8,11 @@
 	 * @var bool|null $missing
 	 */
 
+	require_once __DIR__ . '/../formfields.php';
+	$labelText = tagLabel($key);
 	$class = "key-label";
-	if (mb_strlen($key) > 12) {
+	if (mb_strlen($labelText) > 12) {
 		$class .= " long-key";
-	} elseif (mb_strlen($key) > 9) {
-		$class .= " medium-key";
 	}
 	if (!empty($field["beta"])) {
 		$class .= " beta";
@@ -24,9 +24,7 @@
 			<?php if(!empty($field["hint"])) {?>
 			title="<?=htmlspecialchars($field["hint"])?>"
 			<?php }?>
-		>
-			<?=htmlspecialchars(str_replace('p.', '', str_replace('_', ' ', $key)))?>
-		</label>
+		><?=htmlspecialchars($labelText)?></label>
 		<span class="form-input"><?php
 		switch($field["type"]) {
 			case "text":

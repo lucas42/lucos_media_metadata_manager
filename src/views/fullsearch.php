@@ -20,7 +20,7 @@
 	<div id="content">
 		<h2>Search Tracks</h2>
 		<div class="form-field">
-			<label for="search-input" class="key-label medium-key">Search Term</label>
+			<label for="search-input" class="key-label">Search Term</label>
 			<span class="form-input">
 				<input type="text" id="search-input" autofocus />
 			</span>

@@ -57,7 +57,7 @@
 		$val = implode(", ", array_filter($displayValues));
 ?>
 	<div class="detail">
-		<span class="key"><?=htmlspecialchars(str_replace('_', ' ', $key))?></span>
+		<span class="key"><?=htmlspecialchars(tagLabel($key))?></span>
 		<span class="value"><?=htmlspecialchars($val)?></span>
 	</div>
 <?php
