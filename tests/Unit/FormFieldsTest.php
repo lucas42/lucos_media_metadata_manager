@@ -33,7 +33,7 @@ class FormFieldsTest extends TestCase
         $expectedKeys = ['title', 'artist', 'album', 'composer', 'producer', 'rating',
                          'singalong', 'memory', 'theme_tune', 'soundtrack', 'lyrics',
                          'language', 'dance', 'provenance', 'availability', 'offence',
-                         'comment', 'about', 'mentions'];
+                         'comment', 'about', 'mentions', 'associatedWith'];
         foreach ($expectedKeys as $key) {
             $this->assertArrayHasKey($key, $fields, "Expected tag field '$key' to exist");
         }
@@ -141,10 +141,10 @@ class FormFieldsTest extends TestCase
         $this->assertArrayNotHasKey('preload', $fields['producer']);
     }
 
-    public function testAboutAndMentionsHaveEolasOriginScope(): void
+    public function testAboutMentionsAndAssociatedWithHaveEolasOriginScope(): void
     {
         $fields = getTagFields();
-        foreach (['about', 'mentions'] as $key) {
+        foreach (['about', 'mentions', 'associatedWith'] as $key) {
             $this->assertSame('search', $fields[$key]['type'], "$key should be type search");
             $this->assertSame('https://eolas.l42.eu', $fields[$key]['allowed_origins'], "$key should have eolas allowed_origins");
             $this->assertArrayNotHasKey('types', $fields[$key], "$key must not have a types constraint (origin filtering is used instead)");

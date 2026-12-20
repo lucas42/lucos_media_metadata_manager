@@ -58,10 +58,11 @@ function formValueToV3($value, $fieldConfig) {
 }
 
 /**
- * Updates the metadata of a given track id
- * Sets the value to of each field to the value in $postdata for that key
- **/
-function updateTrack($trackid, $postdata) {
+ * Builds the v3 PATCH body from form post data.
+ * Only predicates with a form field are included, so any other predicate stored
+ * on the track is left untouched by the API (PATCH only replaces predicates it is given).
+ */
+function buildTrackUpdateData($postdata) {
 	$api_data = array();
 	$api_data["collections"] = [];
 	if (isset($postdata["collections"])) {
@@ -78,6 +79,15 @@ function updateTrack($trackid, $postdata) {
 		$tags[$key] = formValueToV3($postdata[$key] ?? null, $fieldConfig[$key] ?? []);
 	}
 	$api_data["tags"] = $tags;
+	return $api_data;
+}
+
+/**
+ * Updates the metadata of a given track id
+ * Sets the value to of each field to the value in $postdata for that key
+ **/
+function updateTrack($trackid, $postdata) {
+	$api_data = buildTrackUpdateData($postdata);
 
 	try {
 		fetchFromApi("/v3/tracks/{$trackid}", "PATCH", $api_data);

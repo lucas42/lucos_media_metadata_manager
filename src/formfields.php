@@ -157,6 +157,12 @@ function getTagFields()
 			"allowed_origins" => "https://eolas.l42.eu",
 			"eolas_add_url" => "https://eolas.l42.eu/",
 		],
+		"associatedWith" => [
+			"type" => "search",
+			"allowed_origins" => "https://eolas.l42.eu",
+			"eolas_add_url" => "https://eolas.l42.eu/",
+			"hint" => "Things this track is associated with, though it isn't about them (e.g. a Christmas song that isn't about Christmas)",
+		],
 	];
 }
 /**
