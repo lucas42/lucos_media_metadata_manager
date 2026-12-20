@@ -1,6 +1,17 @@
 <?php
 
 /**
+ * Turns a tag key into words for display: underscores become spaces and a space
+ * is inserted at each lower-to-upper case boundary ("associatedWith" => "associated With").
+ * Display only; the key itself is never changed.
+ */
+function tagLabel(string $key): string
+{
+	$label = str_replace('p.', '', str_replace('_', ' ', $key));
+	return preg_replace('/(?<=\p{Ll})(?=\p{Lu})/u', ' ', $label) ?? $label;
+}
+
+/**
  * Returns hardcoded fields used for tags
  * The API doesn't validate tags, any key/value pair is allowed.
  * So any values here are only enforced by the UI.

@@ -106,9 +106,9 @@ a:hover, a:active {
 }
 .form-field .key-label {
 	display: inline-block;
-	width: 100px;
+	width: 105px;
+	font-size: 18px;
 	text-transform: capitalize;
-	white-space: nowrap;
 	margin-right: 5px;
 	flex-shrink: 0;
 }
@@ -116,16 +116,13 @@ a:hover, a:active {
 	cursor: help;
 }
 .form-field .key-label[title]:after {
-	content: "ⓘ";
+	content: "\00a0ⓘ"; /* Non-breaking space to avoid wrapping onto new line. */
 	font-size: 0.5em;
 	vertical-align: top;
 	text-transform: none;
 }
-.form-field .key-label.medium-key{
-	font-size: 15px;
-}
 .form-field .key-label.long-key{
-	font-size: 8px;
+	font-size: 14px;
 }
 .form-field .key-label.beta:after {
 	content: "Beta";

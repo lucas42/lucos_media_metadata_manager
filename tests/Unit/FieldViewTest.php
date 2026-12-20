@@ -35,4 +35,24 @@ class FieldViewTest extends TestCase
         $html = $this->renderField($key, ['type' => 'text']);
         $this->assertStringContainsString('class="key-label long-key"', $html);
     }
+
+    public function testCamelCaseKeyIsSplitIntoWordsAndGetsLongKeyClass(): void
+    {
+        $html = $this->renderField('associatedWith', ['type' => 'text']);
+        $this->assertStringContainsString('class="key-label long-key"', $html);
+        $this->assertStringContainsString('>associated With</label>', $html);
+        $this->assertStringContainsString('name="associatedWith"', $html);
+    }
+
+    public function testElevenToTwelveCharacterLabelKeepsFullSize(): void
+    {
+        $html = $this->renderField('availability', ['type' => 'text']);
+        $this->assertStringContainsString('class="key-label"', $html);
+    }
+
+    public function testHintLabelHasNoWhitespaceBeforeClosingTag(): void
+    {
+        $html = $this->renderField('composer', ['type' => 'text', 'hint' => 'Who composed this track']);
+        $this->assertMatchesRegularExpression('/>composer<\/label>/', $html);
+    }
 }

@@ -183,4 +183,19 @@ class FormFieldsTest extends TestCase
         // collections is added by getFormFields(), not getTagFields()/getTagKeys()
         $this->assertNotContains('collections', getTagKeys());
     }
+
+    public function testTagLabelSplitsCamelCase(): void
+    {
+        $this->assertSame('associated With', tagLabel('associatedWith'));
+    }
+
+    public function testTagLabelReplacesUnderscores(): void
+    {
+        $this->assertSame('theme tune', tagLabel('theme_tune'));
+    }
+
+    public function testTagLabelLeavesSingleWordAlone(): void
+    {
+        $this->assertSame('title', tagLabel('title'));
+    }
 }
