@@ -13,7 +13,7 @@ FROM node:26-alpine AS js-build
 
 WORKDIR /srv/client
 COPY client/package* ./
-RUN npm install
+RUN npm ci
 COPY client/*.js ./
 
 RUN npm run build
