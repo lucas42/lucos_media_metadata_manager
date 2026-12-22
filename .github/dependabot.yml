@@ -46,3 +46,18 @@ updates:
       major:
         update-types:
           - major
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: daily
+      time: '07:00'
+    allow:
+      - dependency-type: all
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+      major:
+        update-types:
+          - major
