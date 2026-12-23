@@ -9,7 +9,7 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-pl
 FROM composer-build AS composer-build-dev
 RUN composer install --optimize-autoloader --no-interaction --ignore-platform-req=ext-mbstring
 
-FROM node:26-alpine AS js-build
+FROM node:26.15.1-alpine AS js-build
 
 WORKDIR /srv/client
 COPY client/package* ./
