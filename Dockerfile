@@ -1,4 +1,4 @@
-FROM composer:2.11.3 AS composer-build
+FROM composer:2.11.4 AS composer-build
 
 WORKDIR /app
 COPY composer.json composer.lock ./
