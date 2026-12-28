@@ -20,6 +20,7 @@ services:
       - KEY_LUCOS_MEDIA_MANAGER
       - MEDIA_MANAGER_URL=https://ceol.l42.eu/
       - KEY_LUCOS_ARACHNE
+      - KEY_LUCOS_IMAGES
       - ARACHNE_URL=https://arachne.l42.eu
       - AITHNE_ORIGIN
       - AITHNE_JWKS_URL

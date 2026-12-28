@@ -170,7 +170,7 @@ window.addEventListener('DOMContentLoaded', event => {
 });
 
 window.addEventListener('DOMContentLoaded', event => {
-	const primaryform = document.getElementById("trackform") || document.getElementById("collectionform");
+	const primaryform = document.getElementById("trackform") || document.getElementById("collectionform") || document.getElementById("entityform");
 	if (!primaryform ) return;
 
 	// When a form input changes, set the form to pending to highlight there's unsaved changes
@@ -186,6 +186,18 @@ window.addEventListener('DOMContentLoaded', event => {
 			submitButton.disabled = true;
 			submitButton.classList.add("loading");
 		});
+	});
+});
+
+/**
+ * lucos-search always allows several values, so limit fields which only take one
+ */
+window.addEventListener('DOMContentLoaded', event => {
+	document.querySelectorAll("[is=lucos-search][data-max-items]").forEach(component => {
+		const tomSelect = (component.shadowRoot.querySelector("select") || component.querySelector("select"))?.tomselect;
+		if (!tomSelect) return;
+		tomSelect.settings.maxItems = Number(component.dataset.maxItems);
+		tomSelect.refreshState();
 	});
 });
 

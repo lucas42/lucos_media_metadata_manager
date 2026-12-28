@@ -61,6 +61,19 @@
 			<form method="get" action="/albums">
 				<input type="submit" value="List All Albums" class="standalone" />
 			</form>
+			<h2>Artists</h2>
+			<form method="get" action="/artists">
+				<div class="form-field">
+					<label for="artistid" class="key-label">Artist ID</label>
+					<span class="form-input">
+						<input type="text" name="artistid" id="artistid"/>
+					</span>
+					<input type="submit" value="View Artist" />
+				</div>
+			</form>
+			<form method="get" action="/artists">
+				<input type="submit" value="List All Artists" class="standalone" />
+			</form>
 		</div>
 		<script src="/script.js" type="text/javascript"></script>
 	</body>

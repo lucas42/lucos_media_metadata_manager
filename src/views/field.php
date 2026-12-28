@@ -242,6 +242,7 @@
 					<?=!empty($field["common"]) ? "data-common=\"".htmlspecialchars($field["common"])."\"" : ""?>
 					<?=!empty($field["preload"]) ? "data-preload" : ""?>
 					<?=!empty($field["create"]) ? "data-create" : ""?>
+					<?=!empty($field["max_items"]) ? "data-max-items=\"".(int)$field["max_items"]."\"" : ""?>
 					<?=!empty($field["allowed_origins"]) ? "data-allowed-origins=\"".htmlspecialchars($field["allowed_origins"])."\"" : ""?>>
 					<select
 						id="<?=htmlspecialchars($key)?>"
