@@ -226,7 +226,11 @@ window.addEventListener('DOMContentLoaded', event => {
 			create: function(input, callback) {
 				fetch('/albums', {
 					method: 'POST',
-					headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+					headers: {
+						'Content-Type': 'application/json',
+						'Accept': 'application/json',
+						'X-CSRF-Token': document.querySelector('input[name="csrf_token"]')?.value ?? '',
+					},
 					body: JSON.stringify({ name: input }),
 				})
 				.then(r => r.ok ? r.json() : Promise.reject(r))
@@ -255,7 +259,11 @@ window.addEventListener('DOMContentLoaded', event => {
 			create: function(input, callback) {
 				fetch('/artists', {
 					method: 'POST',
-					headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+					headers: {
+						'Content-Type': 'application/json',
+						'Accept': 'application/json',
+						'X-CSRF-Token': document.querySelector('input[name="csrf_token"]')?.value ?? '',
+					},
 					body: JSON.stringify({ name: input }),
 				})
 				.then(r => r.ok ? r.json() : Promise.reject(r))
