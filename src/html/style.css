@@ -294,6 +294,12 @@ input[type=range][data-disposition=bad] {
 ul {
 	margin-top: 0;
 }
+.entity-image {
+	max-width: 200px;
+	max-height: 200px;
+	align-self: flex-start;
+	margin-bottom: 1em;
+}
 .pagination {
 	font-weight: bold;
 	text-align: center;
