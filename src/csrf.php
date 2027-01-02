@@ -20,11 +20,13 @@ function csrfTokenField() {
 
 /**
  * Verifies that the CSRF token in the POST body matches the session token.
+ * JSON requests send it in an X-CSRF-Token header instead.
  * Terminates with a 403 response if the check fails.
  */
 function verifyCsrfToken() {
 	$sessionToken = $_SESSION['csrf_token'] ?? '';
-	$requestToken = $_POST['csrf_token'] ?? '';
+	// Forms send it as a field, fetch() requests with a JSON body as a header
+	$requestToken = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
 	if (empty($sessionToken) || !hash_equals($sessionToken, $requestToken)) {
 		http_response_code(403);
 		echo "Invalid or missing CSRF token";

@@ -11,6 +11,7 @@ $artistid = (count($urlparts) > 2 && $urlparts[2] !== '') ? $urlparts[2] : null;
 if ($artistid === null && choose_json_over_html()) {
 	require_once("../authentication.php");
 	require_once("../api.php");
+	require_once("../csrf.php");
 
 	header('Content-Type: application/json; charset=utf-8');
 
@@ -31,6 +32,7 @@ if ($artistid === null && choose_json_over_html()) {
 		}
 	} elseif ($method === 'POST') {
 		requireScope("media-metadata:write");
+		verifyCsrfToken();
 		$input = json_decode(file_get_contents('php://input'), true) ?? [];
 		$name = trim($input['name'] ?? '');
 		try {

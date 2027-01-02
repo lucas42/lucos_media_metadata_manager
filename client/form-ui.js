@@ -214,6 +214,8 @@ window.addEventListener('DOMContentLoaded', loadedEvent => {
  * proxy dynamically as the user types and supporting create-on-the-fly.
  */
 window.addEventListener('DOMContentLoaded', event => {
+	// Only offer to create where the page can do it, which needs a CSRF token
+	const canCreate = !!document.querySelector('input[name="csrf_token"]');
 	document.querySelectorAll(".form-field .album-search-field").forEach(select => {
 		new TomSelect(select, {
 			allowEmptyOption: true,
@@ -223,10 +225,14 @@ window.addEventListener('DOMContentLoaded', event => {
 				.then(data => callback((data.albums || []).map(a => ({ value: a.uri, text: a.name }))))
 				.catch(() => callback());
 			},
-			create: function(input, callback) {
+			create: canCreate && function(input, callback) {
 				fetch('/albums', {
 					method: 'POST',
-					headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+					headers: {
+						'Content-Type': 'application/json',
+						'Accept': 'application/json',
+						'X-CSRF-Token': document.querySelector('input[name="csrf_token"]')?.value ?? '',
+					},
 					body: JSON.stringify({ name: input }),
 				})
 				.then(r => r.ok ? r.json() : Promise.reject(r))
@@ -243,6 +249,8 @@ window.addEventListener('DOMContentLoaded', event => {
  * proxy dynamically as the user types and supporting create-on-the-fly.
  */
 window.addEventListener('DOMContentLoaded', event => {
+	// Only offer to create where the page can do it, which needs a CSRF token
+	const canCreate = !!document.querySelector('input[name="csrf_token"]');
 	document.querySelectorAll(".form-field .artist-search-field").forEach(select => {
 		new TomSelect(select, {
 			allowEmptyOption: true,
@@ -252,10 +260,14 @@ window.addEventListener('DOMContentLoaded', event => {
 				.then(data => callback((data.artists || []).map(a => ({ value: a.uri, text: a.name }))))
 				.catch(() => callback());
 			},
-			create: function(input, callback) {
+			create: canCreate && function(input, callback) {
 				fetch('/artists', {
 					method: 'POST',
-					headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+					headers: {
+						'Content-Type': 'application/json',
+						'Accept': 'application/json',
+						'X-CSRF-Token': document.querySelector('input[name="csrf_token"]')?.value ?? '',
+					},
 					body: JSON.stringify({ name: input }),
 				})
 				.then(r => r.ok ? r.json() : Promise.reject(r))
